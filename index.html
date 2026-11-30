@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظّف - منظّف النصوص العربية (تشكيل، تطويل، أرقام، واتساب)</title>
+<meta name="description" content="أداة مجانية تعمل بدون إنترنت لتنظيف النص العربي: إزالة التشكيل والتطويل، توحيد الألف والياء، تحويل الأرقام، حذف الروابط والإيموجي، وتنسيق واتساب. نصك لا يغادر جهازك.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f2a24%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-size=%2744%27 text-anchor=%27middle%27 fill=%27%23e0b84f%27%3Eن%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>نظّف</h1><p>نظّف نصك العربي في ثوانٍ. كل شيء يعمل داخل المتصفح ولا يُرسل أي شيء.</p></header>
+<main>
+  <section class="panel">
+    <label for="src">النص الأصلي</label>
+    <textarea id="src" rows="9" placeholder="الصق النص هنا"></textarea>
+    <div class="row"><button id="paste" type="button">لصق من الحافظة</button><button id="clear" type="button" class="ghost">مسح</button></div>
+  </section>
+  <section class="panel" aria-label="الخيارات">
+    <h2>ماذا تريد أن تنظّف؟</h2>
+    <div class="opts">
+      <label><input type="checkbox" data-k="tashkeel" checked> إزالة التشكيل</label>
+      <label><input type="checkbox" data-k="tatweel" checked> إزالة التطويل (ـ)</label>
+      <label><input type="checkbox" data-k="invisible" checked> حذف الرموز الخفية</label>
+      <label><input type="checkbox" data-k="spaces" checked> توحيد المسافات</label>
+      <label><input type="checkbox" data-k="blankLines" checked> حذف الأسطر الفارغة الزائدة</label>
+      <label><input type="checkbox" data-k="letters"> توحيد الألف والياء (أ إ آ ← ا، ى ← ي)</label>
+      <label><input type="checkbox" data-k="taMarbuta"> تحويل التاء المربوطة (ة ← ه)</label>
+      <label><input type="checkbox" data-k="punct"> تصحيح علامات الترقيم</label>
+      <label><input type="checkbox" data-k="urls"> حذف الروابط</label>
+      <label><input type="checkbox" data-k="emoji"> حذف الإيموجي</label>
+      <label class="sel">الأرقام
+        <select id="digits"><option value="keep">كما هي</option><option value="ar">عربية (١٢٣)</option><option value="en">إنجليزية (123)</option></select>
+      </label>
+    </div>
+  </section>
+  <section class="panel">
+    <label for="out">النتيجة</label>
+    <textarea id="out" rows="9" readonly></textarea>
+    <div class="row">
+      <button id="copy" type="button">نسخ النتيجة</button>
+      <button id="use" type="button" class="ghost">استخدم النتيجة كنص أصلي</button>
+      <button id="dl" type="button" class="ghost">حفظ كملف .txt</button>
+    </div>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <h2>تنسيق واتساب</h2>
+    <div class="row">
+      <button type="button" class="ghost" data-wa="bold">عريض *</button>
+      <button type="button" class="ghost" data-wa="italic">مائل _</button>
+      <button type="button" class="ghost" data-wa="strike">يتوسطه خط ~</button>
+      <button type="button" class="ghost" data-wa="mono">خط ثابت</button>
+    </div>
+    <dl id="stats"></dl>
+  </section>
+</main>
+<footer>نظّف · مجاني ومفتوح المصدر · بدون إعلانات أو تتبع · <a href="privacy.html">الخصوصية</a></footer>
+<script src="clean.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

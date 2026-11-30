@@ -1,0 +1,22 @@
+const assert = require('assert'); const N = require('./clean.js');
+assert.strictEqual(N.clean('السَّلامُ عَلَيْكُمْ'), 'السلام عليكم', 'tashkeel');
+assert.strictEqual(N.clean('جمــــيل'), 'جميل', 'tatweel');
+assert.strictEqual(N.clean('أحمد إبراهيم آمن', { tashkeel: false, letters: true }), 'احمد ابراهيم امن', 'alef');
+assert.strictEqual(N.clean('مصطفى', { letters: true }), 'مصطفي', 'alef maqsura');
+assert.strictEqual(N.clean('مدرسة', { letters: true, taMarbuta: true }), 'مدرسه', 'ta marbuta');
+assert.strictEqual(N.clean('مدرسة', { letters: true }), 'مدرسة', 'ta marbuta kept by default');
+assert.strictEqual(N.clean('رقم 123 و ٤٥٦', { digits: 'ar' }), 'رقم ١٢٣ و ٤٥٦', 'to arabic digits');
+assert.strictEqual(N.clean('رقم ١٢٣ و ۴۵۶', { digits: 'en' }), 'رقم 123 و 456', 'to western digits');
+assert.strictEqual(N.clean('a   b \t c\n\n\n\nd  '), 'a b c\n\nd', 'spaces and blank lines');
+assert.strictEqual(N.clean('x\u200Fy\u202Bz'), 'xyz', 'invisible bidi marks');
+assert.strictEqual(N.clean('زوروا https://a.com/x?y=1 الآن', { urls: true }), 'زوروا الآن', 'urls');
+assert.strictEqual(N.clean('تمام 😀👍 جدا', { emoji: true }), 'تمام جدا', 'emoji');
+assert.strictEqual(N.clean('كيف حالك ؟ بخير,شكرا', { punct: true }), 'كيف حالك؟ بخير، شكرا', 'punct');
+assert.strictEqual(N.clean(null), '', 'null');
+assert.strictEqual(N.clean('ab', { tashkeel: false }), 'ab');
+const s = N.stats('السَّلامُ عليكم\nورحمة الله'); assert.strictEqual(s.words, 4); assert.strictEqual(s.lines, 2); assert(s.marks === 3);
+assert.strictEqual(N.wa('سطر\n\nآخر', 'bold'), '*سطر*\n\n*آخر*', 'wa bold');
+assert.strictEqual(N.wa('x', 'nope'), 'x');
+// idempotent
+const t = N.clean('جمــيلٌ   جدّاً'); assert.strictEqual(N.clean(t), t, 'idempotent');
+console.log('Nazzif tests passed');
