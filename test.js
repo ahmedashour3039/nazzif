@@ -19,4 +19,14 @@ assert.strictEqual(N.wa('سطر\n\nآخر', 'bold'), '*سطر*\n\n*آخر*', 'wa
 assert.strictEqual(N.wa('x', 'nope'), 'x');
 // idempotent
 const t = N.clean('جمــيلٌ   جدّاً'); assert.strictEqual(N.clean(t), t, 'idempotent');
+// QA round-2 defect coverage
+assert.strictEqual(N.clean('العدد 3.14 والساعة 10:30', { punct: true }), 'العدد 3.14 والساعة 10:30', 'punct keeps numbers');
+assert.strictEqual(N.clean('راسل me@example.com أو example.com', { punct: true }), 'راسل me@example.com أو example.com', 'punct keeps domains and emails');
+assert.strictEqual(N.clean('علم \u{1F1EA}\u{1F1EC} ونجم \u2B50 وكاب 1\uFE0F\u20E3', { emoji: true }), 'علم ونجم وكاب', 'emoji flags star keycap');
+assert.strictEqual(N.clean('زوروا https://a.com/x)\u060C ثم', { urls: true }), 'زوروا )\u060C ثم', 'url keeps trailing punctuation');
+assert.strictEqual(N.clean('می\u200Cخواهم'), 'می\u200Cخواهم', 'ZWNJ kept by default');
+assert.strictEqual(N.clean('وقف \u06D6 هنا'), 'وقف \u06D6 هنا', 'quranic mark kept by default');
+assert.strictEqual(N.clean('وقف \u06D6 هنا', { quranic: true }), 'وقف هنا', 'quranic mark removed with explicit option');
+assert.strictEqual(N.clean('السعر ١٫٥ والعدد ١٬٠٠٠', { digits: 'en' }), 'السعر 1.5 والعدد 1,000', 'arabic separators to latin');
+assert.strictEqual(N.clean('pi 3.14 و 1,000', { digits: 'ar' }), 'pi ٣٫١٤ و ١٬٠٠٠', 'latin separators to arabic');
 console.log('Nazzif tests passed');
